@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fw_mid_bringup</name>
+  <version>0.1.0</version>
+  <description>Static sensor mounting transforms for the FW-MID hardware workspace.</description>
+  <maintainer email="zhaobangshu@163.com">Zhao Bangshu</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>astra_camera</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>lslidar_driver</exec_depend>
+  <exec_depend>yesense_std_ros2</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

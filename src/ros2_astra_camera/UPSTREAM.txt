@@ -1,0 +1,8 @@
+Upstream: https://github.com/orbbec/ros2_astra_camera.git
+Commit: f7e71d9ce806e788cb48d8580aac2c778fba4214
+Local integration fixes:
+- Give camera_color_frame one parent (camera_link), not two equivalent parents.
+- Register the component once in the .cpp, not in a header included by executables.
+Runtime OpenNI .so files in openni2_redist are upstream dependencies, not build outputs.
+- Explicitly retain upstream OpenNI runtime files despite the upstream generic x64/ignore.
+- On shutdown, do not undeclare statically typed Humble parameters.

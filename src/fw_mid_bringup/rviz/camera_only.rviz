@@ -1,0 +1,86 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: XYZ Point Cloud
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Axis: Z
+      Color Transformer: AxisColor
+      Position Transformer: XYZ
+      Selectable: false
+      Style: Points
+      Size (Pixels): 3
+      Decay Time: 0
+      Use Fixed Frame: true
+      Autocompute Value Bounds:
+        Value: false
+        Min Value: 0.4
+        Max Value: 2.0
+      Topic:
+        Value: /camera/depth/points
+        Depth: 2
+        Filter size: 5
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: Depth Image
+      Enabled: true
+      Value: true
+      Normalize Range: true
+      Median window: 5
+      Topic:
+        Value: /camera/depth/image_raw
+        Depth: 2
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: RGB Image
+      Enabled: true
+      Value: true
+      Topic:
+        Value: /camera/color/image_raw
+        Depth: 2
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+  Enabled: true
+  Global Options:
+    Background Color: 32; 36; 44
+    Fixed Frame: camera_depth_optical_frame
+    Frame Rate: 20
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Value: Orbit (rviz)
+      Target Frame: <Fixed Frame>
+      Distance: 1.02
+      Pitch: -1.42
+      Yaw: 4.71239
+      Near Clip Distance: 0.01
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 1
+    Saved: ~
+Window Geometry:
+  Width: 1360
+  Height: 900
+  X: 120
+  Y: 100

@@ -11,3 +11,14 @@ __pycache__/
 
 # Original driver archive; the extracted sources are tracked.
 /src/ros2_imu/src/yesense_ros2.zip
+
+# Local sensor captures may include private surroundings; never upload them.
+/picture/local_data/
+
+.pytest_cache/
+# User reference photos stay local; docs and numeric acceptance summaries may be tracked.
+/picture/*.jpg
+/picture/*.png
+
+# Local board-calibration bundles contain raw room scans and survey inputs.
+/relativeCalibration_run*.zip

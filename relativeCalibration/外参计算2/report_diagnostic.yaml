@@ -1,0 +1,98 @@
+status: DIAGNOSTIC_CANDIDATE_NOT_DEPLOYED
+reason: normal-error gate failed; manufacturer base origin and field L/D/h missing
+source: run01_copy/*.npz; plane_diagnostics.yaml
+assumptions:
+  base_origin_height_m: 0.12
+  old_photo_prior_xy:
+  - 0.03
+  - 0.0
+  front_x_m_inferred: 2.093076862619992
+  side_y_m_inferred: 2.3461073818959934
+  side: left
+convention: p_base = R_base_lidar @ p_lidar + t_base_lidar
+xyz_m:
+- 0.029948060098138995
+- 0.00011487114524078024
+- 0.8572851936261109
+rpy_rad:
+- 0.05440182499174471
+- 0.011368564470557358
+- -0.06543266495309046
+rpy_deg:
+- 3.116994969836296
+- 0.6513707632853158
+- -3.7490155441056596
+rotation_matrix:
+- - 0.9977955637014385
+  - 0.06590608054866086
+  - 0.007771846913196434
+- - -0.06538175867577777
+  - 0.9963433798680985
+  - -0.05500086386118719
+- - -0.011368319585193049
+  - 0.05437148094109562
+  - 0.9984560598093843
+quaternion_xyzw:
+- 0.0273684308280352
+- 0.0047894769358306725
+- -0.032852382865812504
+- 0.9990739466349476
+plane_metrics:
+  ground:
+    roi_points: 17487
+    inliers: 14723
+    inlier_ratio: 0.8419397266540859
+    minor_rms_span_m: 0.9787139693773905
+    fit_rmse_m: 0.007445440603170932
+    normal_lidar:
+    - -0.027978518553328283
+    - 0.0033098039515995804
+    - 0.99960304506207
+    offset_lidar_m: 0.9772851936261109
+    normal_error_deg: 3.0775902895188723
+    target_normal_base:
+    - 0.0
+    - 0.0
+    - 1.0
+    target_offset_m: 0.12
+    target_abs_residual_p95_m: 0.2290412373754817
+  front:
+    roi_points: 4697
+    inliers: 4421
+    inlier_ratio: 0.9412390887800723
+    minor_rms_span_m: 0.07475357100726163
+    fit_rmse_m: 0.007124514418282718
+    normal_lidar:
+    - -0.9972095261376768
+    - -0.07358030179433887
+    - 0.012613491512036
+    offset_lidar_m: 2.063128802521853
+    normal_error_deg: 1.2484932073952766
+    target_normal_base:
+    - -1.0
+    - 0.0
+    - 0.0
+    target_offset_m: 2.093076862619992
+    target_abs_residual_p95_m: 0.01843915137137131
+  side:
+    roi_points: 3430
+    inliers: 3357
+    inlier_ratio: 0.9787172011661808
+    minor_rms_span_m: 0.06353667528025524
+    fit_rmse_m: 0.010815547064222187
+    normal_lidar:
+    - 0.055944916512107846
+    - -0.9929356819219678
+    - 0.10463698142917413
+    offset_lidar_m: 2.3459925107507527
+    normal_error_deg: 2.901768930691915
+    target_normal_base:
+    - 0.0
+    - -1.0
+    - 0.0
+    target_offset_m: 2.3461073818959934
+    target_abs_residual_p95_m: 0.03357803587204895
+quality_gates:
+  max_normal_error_deg: 2.0
+  max_plane_p95_m: 0.05
+  passes: false

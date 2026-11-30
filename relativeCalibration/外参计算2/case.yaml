@@ -1,0 +1,33 @@
+# DIAGNOSTIC CANDIDATE - NOT A CALIBRATION. run01 untouched.
+# base_origin_height_m 0.12 m = project axle-height convention from 240 mm tire diameter.
+# front_x_m / side_y_m inferred from old photo prior t_xy=[0.03,0] plus fitted plane offsets.
+# Manufacturer base origin dimensions are still missing; do not deploy this TF.
+base_frame: base_link
+lidar_frame: laser_link
+base_reference: >-
+  Diagnostic only: project base_link convention (four-wheel centre, axle height 0.12 m,
+  +X front/+Y left/+Z up). Manufacturer origin-to-hardware dimensions are NOT available.
+  XY priors from sensor_extrinsics.photo_initial.yaml; Z corrected by point-cloud ground fit.
+base_origin_height_m: 0.12
+front_x_m: 2.09307686
+side_y_m: 2.34610738
+planes:
+  ground:
+    cloud: run01_copy/front.npz
+    roi_min_m: [-7.9, -3.6, -1.21]
+    roi_max_m: [3.65, 5.8, -0.98]
+  front:
+    cloud: run01_copy/front.npz
+    roi_min_m: [1.99, -0.21, -0.58]
+    roi_max_m: [2.135, 0.3, -0.28]
+  side:
+    cloud: run01_copy/side.npz
+    roi_min_m: [-0.58, 2.22, -0.66]
+    roi_max_m: [-0.02, 2.365, -0.35]
+fit:
+  distance_threshold_m: 0.025
+  min_inlier_points: 80
+  min_inlier_ratio: 0.55
+  min_minor_rms_span_m: 0.05
+  max_normal_error_deg: 2.0
+  max_plane_p95_m: 0.05

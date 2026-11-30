@@ -1,0 +1,28 @@
+# NOT A CALIBRATION. Requires allow_approximate:=true; stationary RViz use only.
+# Convention: base_link is the chassis centre at axle height (assumed 0.12 m
+# above a flat floor, from the 240 mm wheel diameter). +X is the labelled front,
+# +Y left, +Z up. This is NOT a ground-level base_footprint.
+# Coordinates are rounded engineering priors from the earlier local CAD and
+# current ruler photos, NOT photogrammetry or a solved lidar-camera calibration.
+# In particular: camera location changed from the high simulation mount; do NOT
+# reuse its 36-degree simulated down-pitch. Current lens appears near-horizontal.
+calibration:
+  status: photo_initial
+  reference: picture/相机驱动与外参说明.md
+laser_link:
+  xyz: [0.03, 0.0, 0.75]
+  # Yaw is an unverified placeholder. coordinate_opt=false is still in use;
+  # determine yaw using a target placed directly in front of the chassis.
+  rpy: [0.0, 0.0, 0.0]
+# Historical preview only: the IMU estimate below was withdrawn after photo
+# review (929/930/933). Do not use it as a measurement or for sensor fusion.
+imu_link:
+  xyz: [-0.07, 0.22, 0.27]
+  # X/Y labels are visible in the annotated photo, Z is upward in static data.
+  # Stationary gravity does NOT determine yaw, nor distinguish bias from tilt.
+  rpy: [0.0, 0.0, 0.0]
+camera_link:
+  # Approximate current LOW/front mount, not the earlier simulated high mount.
+  # camera_link is the depth centre with body axes; the driver owns optical TFs.
+  xyz: [0.20, 0.0, 0.42]
+  rpy: [0.0, 0.0, 0.0]

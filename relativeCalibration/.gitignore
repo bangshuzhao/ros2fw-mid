@@ -1,0 +1,6 @@
+# Raw room captures, local survey measurements and unreviewed candidate transforms.
+/local/
+*.npz
+*.npy
+*.pcd
+*.ply

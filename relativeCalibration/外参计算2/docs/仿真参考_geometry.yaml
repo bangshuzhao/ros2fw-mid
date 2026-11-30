@@ -1,0 +1,18 @@
+# SI units. Axle distances and tire diameter from FW-mid manual V2.2.5.
+# Wheel centers and steering pivots coincide in this first model.
+half_wheelbase: 0.20
+half_track: 0.21
+wheel_radius: 0.12
+wheel_width: 0.085
+
+# Photo-based mounting approximations, relative to base_link at axle height.
+lidar_xyz: '0.034 0.000 0.790'
+lidar_rpy: '0 0 0'
+# Highest point above the floor with the C32 fitted. Include any added payload.
+robot_height: 0.965
+overhead_clearance: 0.055
+obstacle_floor_height: 0.14
+# Height places the enclosure's mounting flanges on the deck at Z=0.26251.
+imu_xyz: '-0.074 0.224 0.26921'
+# H30 label axes match base_link: X forward, Y left, Z up.
+imu_rpy: '0 0 0'

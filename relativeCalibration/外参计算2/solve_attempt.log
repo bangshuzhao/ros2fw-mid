@@ -1,0 +1,5 @@
+returncode: 1
+STDOUT:
+
+STDERR:
+Calibration failed: ground: 3.09° normal error, 0.229 m point-to-plane P95; check placement, signed measurements and ROI

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FW-MID · 真机外参测量工作台</title>
+<style>
+:root{--ink:#14283a;--muted:#506677;--border:#dbe5eb;--paper:#fff;--back:#f1f5f8;--dark:#112839;--teal:#007a68;--mono:ui-monospace,"Liberation Mono",monospace;--sans:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;--shadow:0 10px 32px #1a3c5010}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:15px/1.65 var(--sans)}a{color:#136383}button,input,textarea,select{font:inherit;color:inherit}button,a,input,textarea,select,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #007b87}button{cursor:pointer}h1,h2,h3,p{margin:0}code,.mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}code{overflow-wrap:anywhere}.wrap{max-width:1336px;padding:0 34px;margin:auto}.mast{background:radial-gradient(ellipse at 85% 10%,#22495c 0%,transparent 55%),var(--dark);color:#fff;border-bottom:4px solid #45c8b1}.mast .wrap{padding-top:25px;padding-bottom:31px}.mastbar,.section-head,.chart-head,.form-head,.actions,.ground-input,.photo-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand,.eyebrow{font:700 .77rem/1.3 var(--mono);letter-spacing:.125em}.brand{color:#8ce6d4}.mast nav{display:flex;gap:20px;flex-wrap:wrap}.mast a{color:#d6edf2;text-decoration:none}.mast a:hover{text-decoration:underline}.titleline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:23px 0 6px}.titleline h1{font-size:clamp(1.95rem,4vw,3.05rem);line-height:1.2;letter-spacing:-.035em}.mast p{color:#d0e3eb;max-width:52rem}.badge,.tag{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:3px 10px;font-size:.79rem;font-weight:750;white-space:nowrap}.badge{color:#ffe0a2;background:#ffc36922;border:1px solid #ffc36955}.tag{background:#e9f6f1;color:#0b6657}.tag.warn{background:#fff3da;color:#855207}.boundary{margin:23px 0;background:#fff8e8;border:1px solid #f1ddaf;border-radius:10px;padding:10px 14px;color:#684907}.section-head{margin:25px 0 13px;align-items:end}.eyebrow{color:var(--teal);margin-bottom:4px}.section-head h2{font-size:1.54rem;line-height:1.3}.hint,.section-head p,.chart-head p,.subtle{color:var(--muted);font-size:.87rem}.card{background:var(--paper);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);min-width:0}.legend{display:flex;gap:8px;flex-wrap:wrap}.sensor-button,.seg button,.button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:7px 12px;font-weight:650}.sensor-button{display:inline-flex;align-items:center;gap:7px;font-size:.86rem}.sensor-button[aria-pressed=true]{background:var(--tint);border-color:var(--sensor);color:var(--sensor)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sensor);flex:none}.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.chart{overflow:hidden}.chart-head{padding:13px 14px 8px;align-items:flex-start}.chart-head h3{font-size:1rem}.chart-head p{font-size:.77rem}.chart-index{font:700 .72rem/1.5 var(--mono);color:#507384;background:#e9f0f4;padding:2px 7px;border-radius:5px}.plot{display:block;width:100%;height:auto;background:#f8fbfc;border-top:1px solid #edf2f5}.plot text{font-family:var(--sans);font-size:11px}.plot .unit,.plot .ticks{font-family:var(--mono);font-size:9px;fill:#5b7181}.plot .axis-legend{fill:#36576b;font-weight:750}.plot .origin-text{font-family:var(--mono);font-size:9px;fill:#405d6d}.plot .mark-text{font-size:10px;font-weight:800;paint-order:stroke;stroke:#f8fbfc;stroke-width:4px;stroke-linejoin:round}.plot .estimate{cursor:pointer}.chart-info{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.81rem;padding:10px 1px 0}.symbol{font-family:var(--mono);font-size:1.05rem;line-height:.8;color:#26556a}.baseline{margin-top:16px;overflow:auto}.baseline table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}.baseline caption{text-align:left;padding:11px 14px 8px;font-weight:760}.baseline td,.baseline th{padding:8px 14px;border-top:1px solid #e8eef1}.baseline thead{background:#f4f8fa;font-size:.8rem;color:var(--muted)}.baseline tbody th{font-weight:660}.baseline small{color:var(--muted);display:block}.baseline .dot{margin-right:7px}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}.baseline .active-row{background:#f7fcfa}.desk{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);gap:14px;align-items:start}.worksheet,.guide{padding:17px}.form-head{margin-bottom:12px}.form-head h3,.guide h3{font-size:1.14rem}.sensor-title{display:flex;align-items:center;gap:8px}.ground{background:#f2f7fa;border:1px solid #e0ebf0;padding:11px 12px;border-radius:10px;margin-bottom:14px}.ground-input{justify-content:flex-start;align-items:baseline}.ground-input label{font-weight:680}.ground input{width:100px}.entry-block{margin:0 0 13px;border:0;padding:0;min-width:0}.entry-block legend{font-weight:750;font-size:.93rem;margin-bottom:6px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.field{padding:8px;background:#f8fafb;border:1px solid #e7eef2;border-radius:9px;min-width:0}.field label,.memo label{display:block;font-size:.86rem;font-weight:690;margin-bottom:3px}.field input{width:100%}input,textarea,select{background:#fff;border:1px solid #c8d8e1;border-radius:6px;padding:5px 7px;min-width:0}input::placeholder,textarea::placeholder{color:#627789;opacity:1}input[aria-invalid=true]{border-color:#ab3936;background:#fff2f0}.field .hint{font-size:.74rem;line-height:1.45;margin-top:4px;min-height:2.9em}.seg{display:inline-flex;gap:4px;border:1px solid var(--border);background:#f1f6f8;border-radius:8px;padding:3px;margin-bottom:8px;max-width:100%;flex-wrap:wrap}.seg button{padding:3px 8px;background:transparent;border-color:transparent;font-size:.79rem}.seg button[aria-pressed=true]{background:#fff;border-color:#d2e0e6;color:#056b61;box-shadow:0 1px 3px #10202812}.memo textarea{width:100%;resize:vertical;min-height:52px}.preview{margin:10px 0;background:#102b3c;color:#d8f0ee;border-radius:9px;padding:9px 11px;font-size:.82rem}.preview div+div{margin-top:3px}.preview code{color:#a9efdb;overflow-wrap:normal;white-space:pre-wrap}.actions{justify-content:flex-start;margin-top:14px;gap:7px}.button{font-size:.84rem}.button.primary{color:white;background:#006a5a;border-color:#006a5a}.button.clear{color:#93342d}.button:hover,.sensor-button:hover{box-shadow:0 2px 7px #23465728}.storage{margin-top:7px;min-height:1.5em}.guide .tag{margin:4px 0 8px}.guide p{margin:4px 0 9px}.guide h4{margin:12px 0 3px;font-size:.95rem}.guide ul{margin:0;padding-left:1.28em}.guide li+li{margin-top:4px}.rule{height:1px;background:#e4ecf1;margin:12px 0}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.step{padding:14px}.step .eyebrow{font-size:.73rem}.step h3{font-size:1rem;margin-bottom:4px}.step p{font-size:.89rem}.photo{margin:0 0 14px;padding:11px 15px}.photo summary{cursor:pointer;font-weight:650}.photo ul{margin:8px 0;padding-left:1.4em}.photo li+li{margin-top:4px}.photo-links{justify-content:flex-start;margin-top:6px;gap:8px 18px}.foot{border-top:1px solid var(--border);padding:13px 0 25px;margin-top:16px;font-size:.81rem;color:var(--muted)}kbd{font:inherit}.print-only{display:none}[hidden]{display:none!important}
+@media(max-width:960px){.wrap{padding-left:19px;padding-right:19px}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.desk{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr}}
+@media(max-width:590px){.wrap{padding-left:12px;padding-right:12px}.mast .wrap{padding-top:16px;padding-bottom:23px}.mast nav{gap:10px;font-size:.84rem}.charts{grid-template-columns:1fr}.worksheet,.guide{padding:12px}.field{padding:5px}.field label{font-size:.74rem}.fields{gap:5px}.baseline td,.baseline th{padding:7px 9px}}
+@media print{body{background:white;font-size:11px}.wrap{padding:0!important}.mast{background:white;color:black;border-bottom:1px solid #777}.mast .wrap{padding:0 0 8px!important}.mast p,.brand{color:#222}.mast nav,.actions,.storage,.photo,.legend,.desk,.tag,.badge,.foot{display:none}.section-head{margin:10px 0 5px}.titleline{margin:5px 0}.titleline h1{font-size:24px}.boundary{margin:8px 0;padding:4px 7px}.card,.charts,.steps{box-shadow:none;break-inside:avoid}.charts,.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.chart-head{padding:5px}.baseline{margin-top:5px}.print-only{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;font-size:10px}.step{padding:6px}.chart-info{font-size:9px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="mastbar"><span class="brand">FW-MID / SENSOR SETUP</span><nav aria-label="页面目录"><a href="#views">安装视图</a><a href="#measure">测量记录</a><a href="#protocol">卷尺量法</a></nav></div>
+  <div class="titleline"><h1>真机外参测量工作台</h1><span class="badge">照片初值 · 未标定</span></div>
+  <p>用同一个底盘原点量 C32 雷达、H30 IMU 和 Astra Mini S 相机。先量位置，再核对方向。雷达、相机仍是旧粗估；IMU 已按新照片复核并撤下旧初值。网页不会修改 ROS 配置。</p>
+</div></header>
+<main class="wrap">
+  <noscript><p class="boundary">启用 JavaScript 后才可显示三视图、估算表和填写记录。本页不需要网络。</p></noscript>
+  <p class="boundary"><strong>坐标基准：</strong><code>base_link</code> 在四轮轮心投影的几何中心、轴高处，不在地上。<strong>+X 车头、+Y 车左、+Z 车上。</strong> 估算按轴高 12 cm；测量时以实际轮心高度为准。</p>
+  <section id="views" aria-labelledby="views-title">
+    <div class="section-head"><div><div class="eyebrow">01 / POSITION</div><h2 id="views-title">安装位置三视图</h2><p>单位 cm。底盘和轮廓为定位示意，不是车身实测尺寸；三视图按各自范围缩放。IMU 不再画旧估算点，填入实测后才显示。</p></div><div id="legend" class="legend" role="group" aria-label="选择传感器"></div></div>
+    <div class="charts">
+      <article class="chart card"><div class="chart-head"><div><h3>俯视 · X–Y</h3><p>从车上往下看：车头 →，车左 ↑</p></div><span class="chart-index">TOP</span></div><svg id="plot-top" class="plot" viewBox="0 0 380 258" role="group" aria-label="俯视图，车头朝右、车左朝上"></svg></article>
+      <article class="chart card"><div class="chart-head"><div><h3>右侧视 · X–Z</h3><p>从车右看：车头 →，车上 ↑</p></div><span class="chart-index">SIDE</span></div><svg id="plot-side" class="plot" viewBox="0 0 380 258" role="group" aria-label="右侧视图，车头朝右、车上朝上"></svg></article>
+      <article class="chart card"><div class="chart-head"><div><h3>前视 · Y–Z</h3><p>面对车头：你的右边是车左 →</p></div><span class="chart-index">FRONT</span></div><svg id="plot-front" class="plot" viewBox="0 0 380 258" role="group" aria-label="前视图，车左朝右、车上朝上"></svg></article>
+    </div>
+    <p class="chart-info"><span><span class="symbol">○</span> 照片初值（可选中）</span><span><span class="symbol">◆</span> 实测点（该视图的两轴填齐才显示）</span><span><span class="symbol">⇢</span> 初值到实测；填齐三个角后，实测点另画传感器 +X 短箭头</span><span><span class="symbol">⊕</span> 底盘原点</span></p>
+    <div class="baseline card"><table><caption>粗估与复测状态 <span class="tag warn">IMU 朝车头 · 平移待测</span></caption><thead><tr><th scope="col">传感器</th><th scope="col">X · 前＋</th><th scope="col">Y · 左＋</th><th scope="col">Z · 上＋</th><th scope="col">估计离地高¹</th><th scope="col">粗估 xyz（m）</th></tr></thead><tbody id="baseline-body"></tbody></table></div>
+    <p class="subtle" style="margin:5px 2px 0">¹ 雷达、相机估计离地高 = 初值 Z + 12 cm，仅用于找量尺位置，不是实测结果。</p>
+    <details id="imu-evidence" class="card photo" style="margin-top:12px" open><summary>IMU 新照片复核：尺上读数不是外参</summary>
+      <ul><li><a href="IMU复核_929_沿侧边.jpg" target="_blank" rel="noopener">929 · 沿侧边</a>：壳体轴标记中心对着约 <strong>33 cm</strong>；壳体 +X 朝尺钩端，现场确认 IMU 朝车头，所以此图尺读数从车头往车尾增加。尺钩不在前后轴中点，不能把 33 cm 直接当 X。</li>
+      <li><a href="IMU复核_930_横向近照.jpg" target="_blank" rel="noopener">930 · 横向近照</a>：IMU 靠近外缘；这张量的是局部距离，没拍到车辆中心线，不能确认 Y＝+22 cm。</li>
+      <li><a href="IMU复核_933_竖向近照.jpg" target="_blank" rel="noopener">933 · 竖向近照</a>：外壳附近约 <strong>46–48 cm</strong>；尺钩没入镜。<strong>仅当尺钩落地、卷尺竖直且轴高实测为 12 cm</strong>，才对应 Z 粗约 +34～+36 cm，不能直接写进配置。</li></ul>
+      <p class="hint"><strong>同尺复测：</strong>X = 前后轴中点投影的尺读数 − IMU 的尺读数（约 33 cm）。另量车身中心线到 IMU 的横向距离、轴心和壳体中心的离地高。</p>
+      <p class="hint"><strong>新版照片几何粗估：XYZ ≈ [−2, +22, +35] cm。</strong> X 用侧边段中点代替轴距中点；Y 使用手册名义车宽 55 cm；Z 假设 933 的尺钩在地面、轴高约 12 cm。不填入实测栏，也不画成实测点。<a href="相机驱动与外参说明.md">查看估算依据</a></p>
+    </details>
+  </section>
+  <section id="measure" aria-labelledby="measure-title">
+    <div class="section-head"><div><div class="eyebrow">02 / WORKSHEET</div><h2 id="measure-title">边量边填</h2><p>用视图上方的按钮或下拉框选对应传感器。数字支持正负和小数；不知道就留空，不要用 0 补齐。</p></div><span id="count" class="tag" aria-live="polite">0 / 18 项实测值</span></div>
+    <div class="desk">
+      <article class="worksheet card">
+        <div class="form-head"><div class="sensor-title"><span class="dot" id="sensor-dot"></span><h3 id="sensor-title"></h3></div><label for="sensor-picker" class="hint">切换传感器 <select id="sensor-picker"></select></label></div><code id="sensor-frame" style="display:block;margin:-7px 0 11px;color:var(--muted)"></code>
+        <div class="ground"><div class="ground-input"><label for="axle">先量：轴心离地高 H₀</label><input id="axle" type="number" step="any" min="0" max="10000" placeholder="约 12" inputmode="decimal" aria-describedby="axle-hint"><span>cm</span></div><p class="hint" id="axle-hint">三种传感器共用。量实际轮心，不用轮罩或车底边；未填写时不自动采用 12 cm。</p></div>
+        <fieldset class="entry-block"><legend>平移 · 厘米 cm</legend>
+          <div class="seg" role="group" aria-label="Z 高度输入方法"><button id="mode-ground" type="button">填传感器离地高</button><button id="mode-relative" type="button">直接填相对轴高 Z</button></div>
+          <div class="fields">
+            <div class="field"><label for="x">X · 前后</label><input id="x" type="number" step="any" inputmode="decimal" aria-describedby="hint-x"><p id="hint-x" class="hint">在车头一侧记正；后侧记负。</p></div>
+            <div class="field"><label for="y">Y · 左右</label><input id="y" type="number" step="any" inputmode="decimal" aria-describedby="hint-y"><p id="hint-y" class="hint">按车辆朝向：车左为正。</p></div>
+            <div class="field" id="ground-field"><label for="ground">传感器离地高 Hₛ</label><input id="ground" type="number" step="any" min="0" inputmode="decimal" aria-describedby="height-result"><p class="hint" id="height-result" aria-live="polite"></p></div>
+            <div class="field" id="relative-field" hidden><label for="z">Z · 相对轴高</label><input id="z" type="number" step="any" inputmode="decimal" aria-describedby="hint-z"><p id="hint-z" class="hint">高于轴心记正；低于轴心记负。</p></div>
+          </div>
+        </fieldset>
+        <fieldset class="entry-block"><legend>姿态 · 度 °（按固定轴 R→P→Y）</legend>
+          <div class="fields">
+            <div class="field"><label for="r">Roll · 横滚</label><input id="r" type="number" step="any" inputmode="decimal" placeholder="未知" aria-describedby="hint-r"><p id="hint-r" class="hint">绕 +X；正值让 +Y 朝 +Z 转。</p></div>
+            <div class="field"><label for="p">Pitch · 俯仰</label><input id="p" type="number" step="any" inputmode="decimal" placeholder="未知" aria-describedby="hint-p"><p id="hint-p" class="hint">绕 +Y；正值让 +X 朝 −Z 转（前端向下）。</p></div>
+            <div class="field"><label for="a">Yaw · 航向</label><input id="a" type="number" step="any" inputmode="decimal" placeholder="未知" aria-describedby="hint-a"><p id="hint-a" class="hint">绕 +Z；正值从车头朝车左转。</p></div>
+          </div>
+        </fieldset>
+        <div class="memo"><label for="note">本传感器的测量备注</label><textarea id="note" rows="2" maxlength="600" placeholder="例如：以支架中心暂代光心，前后误差约 1 cm；yaw 待看点云。"></textarea></div>
+        <div class="preview" aria-label="当前传感器单位换算"><div>xyz（m） <code id="xyz-preview"></code></div><div>rpy（rad） <code id="rpy-preview"></code></div><div>相对初值 Δxyz（cm） <code id="delta-preview"></code></div></div>
+        <div class="actions"><button type="button" class="button primary" id="copy">复制测量记录</button><button type="button" class="button" id="download">下载记录 .txt</button><button type="button" class="button" id="print">打印 / PDF</button><button type="button" class="button clear" id="reset">清空实测</button></div>
+        <p id="storage" class="hint storage" role="status"></p>
+      </article>
+      <aside class="guide card" aria-labelledby="guide-title">
+        <div class="eyebrow">本次测量对象</div><h3 id="guide-title"></h3><span id="guide-prior" class="tag"></span>
+        <h4>卷尺量到哪里？</h4><p id="guide-reference"></p>
+        <h4>怎么核对朝向？</h4><p id="guide-orient"></p>
+        <div class="rule"></div><h4>先记估计误差，再考虑改配置</h4><ul><li>如果只能碰到壳体或支架，记下这个代理点及它到真正原点的偏移估计。</li><li>测完至少再量一遍。如果差值明显，检查车头、车左、轮心高度和卷尺零点。</li><li>浏览器中填满 18 项也不等于精确标定；本页只导出测量记录，不发布 TF。</li></ul>
+      </aside>
+    </div>
+    <pre id="print-report" class="print-only"></pre>
+  </section>
+  <section id="protocol" aria-labelledby="protocol-title">
+    <div class="section-head"><div><div class="eyebrow">03 / FIELD PROCEDURE</div><h2 id="protocol-title">现场量法与复核</h2></div></div>
+    <div class="steps">
+      <article class="card step"><div class="eyebrow">STEP 01</div><h3>标车头、标原点</h3><p>车停在平地，启用急停，避免任何运动命令。找前、后两轴的中点，把它们连起来作为车体中心线；取两轴中间位置作为底盘原点的地面投影。在地上用胶带画出纵、横两轴。用地到轮心的竖直距离记录 H₀。</p></article>
+      <article class="card step"><div class="eyebrow">STEP 02</div><h3>分开量三个分量</h3><p>用铅垂线或直角尺将传感器原点垂直投到地面。沿纵轴量 X、沿横轴量 Y，不量从底盘中心到目标的斜线；Z 用 Hₛ − H₀。例如 Hₛ＝54 cm、H₀＝12 cm，则 Z＝+42 cm，而不是 +54 cm。</p></article>
+      <article class="card step"><div class="eyebrow">STEP 03</div><h3>用已知方向和目标复核</h3><p>清掉相机前方遮挡。在车头中心线上摆共同可见目标，再摆一个车左目标。在静止 RViz 中核对它们分别落在 +X、+Y 侧；还要检查安装角和两传感器对同一目标的距离。方向检查是复核，不等于完整联合标定。</p></article>
+    </div>
+    <details class="card photo"><summary>查看本机标注照片与已有说明</summary><p class="hint">照片链接只在原车本机有对应文件时可打开；网页不会加载、复制或上传照片。</p><div class="photo-links"><a href="安装标注_雷达_IMU_车头.png" target="_blank" rel="noopener">车头、雷达及 IMU 标注 ↗</a><a href="安装标注_相机.jpg" target="_blank" rel="noopener">相机安装标注 ↗</a><a href="相机驱动与外参说明.md" target="_blank" rel="noopener">相机驱动与外参说明 ↗</a></div></details>
+  </section>
+  <footer class="foot">雷达与相机的旧粗估来自 <code>src/fw_mid_bringup/config/sensor_extrinsics.photo_initial.yaml</code>；其中的历史 IMU 数值不再用作量尺参考。本页离线运行，不连接 ROS，不覆盖已有外参。记录保存在当前浏览器（若浏览器允许），建议量完下载备份。</footer>
+</main>
+<script>
+'use strict';
+const sensors = [
+  {key:'laser_link', name:'C32 雷达', short:'雷达', color:'#9c5210', tint:'#fff3df', p:[3,0,75], offset:[-9,-12],
+   reference:'以扫描旋转轴中心、发射/接收测量区域的基准高度为目标。能量到的若只是外壳或安装板，就记下取点及高度差，不要拿顶盖或支架边当原点。',
+   orient:'先看底座是否水平；零方位不要按插头或 Logo 猜。当前驱动保持 coordinate_opt=false，必须用车头中心线上已知目标核对输出 +X，再用左侧目标辨别方向。'},
+  {key:'imu_link', name:'H30 IMU', short:'IMU', color:'#6d43a5', tint:'#f3ecff', p:[null,null,null], offset:[-10,-12],
+   reference:'以银色 H30 壳体中心作卷尺参考，备注它不是内部芯片原点。X 从前后轴中点量，Y 从车身中心线量，离地高从同一平地量。不要从车壳边缘起量就直接填外参。',
+   orient:'现场确认壳体 +X 朝车头；若 +X 与车身纵轴平行且驱动输出沿壳体轴，安装 yaw 初值可取约 0°（不是精测）。+Y/+Z 与 roll/pitch 仍需核对。“朝车头”是方向，不表示 X 位置一定为正。'},
+  {key:'camera_link', name:'Astra Mini S 相机', short:'相机', color:'#007568', tint:'#e1f7ef', p:[20,0,42], offset:[9,-12],
+   reference:'量深度测量基准的位置（深度相机光心附近）。光心在内部、无法直接用卷尺碰到时，可用深度镜头中心所在的前面板作代理，注明光心纵向偏差未知；不要用 RGB 镜头或外壳中心代替。',
+   orient:'这是车前低位相机，不沿用旧仿真 36° 俯角。用平地/竖直墙面或水平仪核对横滚与俯仰，清空前方后再核对航向。车体外参填 camera_link；光学轴的变换由驱动发布，不在这里再加一次。'}
+];
+const byId = id => document.getElementById(id);
+const storageKey = 'fw-mid-extrinsics-workbench-v1';
+const fields = ['x','y','ground','z','r','p','a'];
+const fresh = () => ({axle:'', active:sensors[0].key, sensors:Object.fromEntries(sensors.map(s => [s.key, {mode:'ground', note:'', ...Object.fromEntries(fields.map(f => [f,'']))}]))});
+let state = fresh();
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && typeof saved === 'object') {
+    if (typeof saved.axle==='string') state.axle=saved.axle;
+    if (sensors.some(s => saved.active===s.key)) state.active=saved.active;
+    for (const s of sensors) {
+      const candidate=saved.sensors?.[s.key];
+      if (!candidate || typeof candidate!=='object') continue;
+      const dest=state.sensors[s.key];
+      if (candidate.mode==='relative') dest.mode='relative';
+      for (const f of [...fields,'note']) if (typeof candidate[f]==='string') dest[f]=candidate[f].slice(0,f==='note'?600:64);
+    }
+  }
+} catch { /* File-origin storage may be disabled. Downloads still work. */ }
+const current = () => sensors.find(s => s.key===state.active);
+function num(value, low=-10000, high=10000) {
+  if (typeof value!=='string' || !value.trim()) return null;
+  const n=Number(value);
+  return Number.isFinite(n) && n>=low && n<=high ? n : null;
+}
+const axle = () => num(state.axle,0);
+function measured(s) {
+  const d=state.sensors[s.key], h=num(d.ground,0), b=axle();
+  return {xyz:[num(d.x),num(d.y),d.mode==='relative'?num(d.z):(h===null||b===null?null:h-b)], rpy:['r','p','a'].map(f=>num(d[f],-360,360))};
+}
+function fmt(n, precision=2, signed=false) {
+  if (n===null) return '待测';
+  const rounded=Number(n.toFixed(precision));
+  return (signed&&rounded>0?'+':'') + (rounded===0?'0':String(rounded));
+}
+const heightGuess = s => s.p[2]===null?null:s.p[2]+12;
+const projects = (s,i,j) => s.p[i]!==null && s.p[j]!==null;
+const cm = (n,signed=false) => n===null?'待测':`${fmt(n,0,signed)} cm`;
+const delta = (s,xyz) => xyz.map((n,i)=>n===null||s.p[i]===null?null:n-s.p[i]);
+const mVals = xyz => xyz.map(n => n===null ? null : n/100);
+const radVals = rpy => rpy.map(n => n===null ? null : n*Math.PI/180);
+const vector = (arr,d=2,signed=false) => `[${arr.map(n=>fmt(n,d,signed)).join(', ')}]`;
+const unitVector = arr => `[${arr.map(n=>n===null?'null':fmt(n,6)).join(', ')}]`;
+function save(message) {
+  let status='记录已保存在此浏览器。';
+  try {localStorage.setItem(storageKey,JSON.stringify(state));}
+  catch {status='浏览器未开放本地保存，刷新前请下载记录。';}
+  byId('storage').textContent=message?`${message} ${status}`:status;
+}
+function setSensor(key) {
+  if (!sensors.some(s=>s.key===key)) return;
+  state.active=key; renderForm(); update(); save();
+}
+for (const s of sensors) {
+  const button=document.createElement('button');
+  button.type='button'; button.className='sensor-button'; button.id=`select-${s.key}`;
+  button.style.setProperty('--sensor',s.color); button.style.setProperty('--tint',s.tint);
+  const dot=document.createElement('span'); dot.className='dot'; dot.setAttribute('aria-hidden','true');
+  button.append(dot,document.createTextNode(s.name));
+  button.addEventListener('click',()=>setSensor(s.key)); byId('legend').append(button);
+  const row=document.createElement('tr'); row.id=`row-${s.key}`; row.style.setProperty('--sensor',s.color);
+  const label=document.createElement('th'); label.scope='row';
+  const swatch=dot.cloneNode(); const frame=document.createElement('small'); frame.textContent=s.key; frame.className='mono';
+  label.append(swatch,document.createTextNode(s.name),frame); row.append(label);
+  for (const value of [...s.p.map(n=>cm(n,true)),cm(heightGuess(s)),unitVector(mVals(s.p))]) {
+    const td=document.createElement('td'); td.className='num'; td.textContent=value; row.append(td);
+  }
+  byId('baseline-body').append(row);
+  const option=document.createElement('option'); option.value=s.key; option.textContent=s.name; byId('sensor-picker').append(option);
+}
+byId('sensor-picker').addEventListener('change',e=>setSensor(e.target.value));
+function renderForm() {
+  const s=current(), d=state.sensors[s.key];
+  byId('sensor-picker').value=s.key; byId('axle').value=state.axle;
+  for (const f of fields) byId(f).value=d[f];
+  byId('note').value=d.note;
+  byId('sensor-dot').style.setProperty('--sensor',s.color);
+  byId('sensor-title').textContent=s.name; byId('sensor-frame').textContent=`base_link → ${s.key}`;
+  byId('guide-title').textContent=s.name; byId('guide-prior').textContent=heightGuess(s)===null?'旧初值已撤回 · 新图尺读数见上方复核':`粗估 XYZ ${vector(s.p,0,true)} cm · 离地约 ${heightGuess(s)} cm`;
+  byId('guide-reference').textContent=s.reference; byId('guide-orient').textContent=s.orient;
+  for (const [f,hint] of [['x',s.p[0]],['y',s.p[1]],['z',s.p[2]],['ground',heightGuess(s)]]) byId(f).placeholder=hint===null?'待实测':`约 ${fmt(hint,0,true)}`;
+  byId('relative-field').hidden=d.mode!=='relative'; byId('ground-field').hidden=d.mode!=='ground';
+  for (const mode of ['ground','relative']) byId(`mode-${mode}`).setAttribute('aria-pressed',String(d.mode===mode));
+}
+for (const mode of ['ground','relative']) byId(`mode-${mode}`).addEventListener('click',()=>{
+  state.sensors[state.active].mode=mode; renderForm(); update(); save();
+});
+for (const f of [...fields,'axle','note']) byId(f).addEventListener('input',e=>{
+  if (f==='axle') state.axle=e.target.value; else state.sensors[state.active][f]=e.target.value;
+  update(); save();
+});
+
+const views = [
+  {id:'top', dims:[0,1], x:'X+ 车头', y:'Y+ 车左', xr:[-48,50], yr:[-32,34]},
+  {id:'side', dims:[0,2], x:'X+ 车头', y:'Z+ 车上', xr:[-50,52], yr:[-22,92]},
+  {id:'front', dims:[1,2], x:'Y+ 车左', y:'Z+ 车上', xr:[-45,45], yr:[-22,92]}
+];
+const NS='http://www.w3.org/2000/svg';
+function svgAdd(container,tag,attrs={},text) {
+  const node=document.createElementNS(NS,tag);
+  for(const [name,value] of Object.entries(attrs)) node.setAttribute(name,value);
+  if (text!==undefined) node.textContent=text;
+  container.append(node); return node;
+}
+function tickStep(range,count) {
+  const raw=range/count, magnitude=10**Math.floor(Math.log10(raw));
+  return magnitude * ([1,2,5,10].find(v=>v*magnitude>=raw)??10);
+}
+function localForward(rpy) {
+  // Rz(yaw) * Ry(pitch) * Rx(roll) * [1,0,0]; roll does not turn +X.
+  const [,p,y]=radVals(rpy);
+  return [Math.cos(y)*Math.cos(p), Math.sin(y)*Math.cos(p), -Math.sin(p)];
+}
+function draw(v) {
+  const svg=byId(`plot-${v.id}`), [i,j]=v.dims;
+  const focus=svg.contains(document.activeElement)?document.activeElement.getAttribute('data-sensor'):null;
+  const observations=sensors.map(s => ({s, ...measured(s)})).filter(p=>p.xyz[i]!==null&&p.xyz[j]!==null);
+  const groundMeasured=v.id==='top'?null:axle();
+  const range=(defaults,dim,extra=[])=>[
+    Math.min(defaults[0],...observations.map(p=>p.xyz[dim]-12),...extra),
+    Math.max(defaults[1],...observations.map(p=>p.xyz[dim]+12))
+  ];
+  const [x0,x1]=range(v.xr,i), [y0,y1]=range(v.yr,j,groundMeasured===null?[]:[-groundMeasured-7]);
+  const left=36,right=358,top=23,bottom=231;
+  const scale=Math.min((right-left)/(x1-x0),(bottom-top)/(y1-y0));
+  const xs=x=>(left+right)/2+(x-(x0+x1)/2)*scale;
+  const ys=y=>(top+bottom)/2-(y-(y0+y1)/2)*scale;
+  const arrow=(x1,y1,x2,y2,color,width=1.4,extra={})=>{
+    const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy); if (len<5) return;
+    svgAdd(svg,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,...extra});
+    const u=dx/len,w=dy/len;
+    svgAdd(svg,'path',{d:`M${x2-6*u-3*w},${y2-6*w+3*u} L${x2},${y2} L${x2-6*u+3*w},${y2-6*w-3*u}`,fill:'none',stroke:color,'stroke-width':width});
+  };
+  const line=(a,b,c,d,attrs)=>svgAdd(svg,'line',{x1:a,y1:b,x2:c,y2:d,...attrs});
+  const rect=(x,y,w,h,attrs)=>svgAdd(svg,'rect',{x,y,width:w,height:h,...attrs});
+  const text=(x,y,t,attrs={})=>svgAdd(svg,'text',{x,y,...attrs},t);
+  svg.replaceChildren();
+  text(14,15,'cm',{class:'unit'}); text(right,15,v.y,{class:'axis-legend','text-anchor':'end'});
+  const xt=tickStep((right-left)/scale,10), yt=tickStep((bottom-top)/scale,9);
+  for(let t=Math.ceil(((left-xs(0))/scale)/xt)*xt;xs(t)<=right+.01;t+=xt){
+    if(t===0) continue;
+    line(xs(t),top,xs(t),bottom,{stroke:'#e5edf2'});
+    text(xs(t),bottom+13,fmt(t,0),{class:'ticks','text-anchor':'middle'});
+  }
+  for(let t=Math.ceil(((ys(0)-bottom)/scale)/yt)*yt;ys(t)>=top-.01;t+=yt){
+    if(t===0) continue;
+    line(left,ys(t),right,ys(t),{stroke:'#e5edf2'});
+    text(left-5,ys(t)+3,fmt(t,0),{class:'ticks','text-anchor':'end'});
+  }
+  const shell={fill:'#dce9f0','fill-opacity':'.64',stroke:'#8eaaba','stroke-width':'1.15'};
+  const box=(a,b,c,d,attrs)=>rect(xs(a),ys(d),(c-a)*scale,(d-b)*scale,attrs);
+  const wheel={fill:'#b8ced9',stroke:'#7e9baa','stroke-width':'.9'};
+  if(v.id==='top'){
+    box(-34,-23,34,23,{...shell,rx:7});
+    for(const x of [-24,24]) for(const y of [-24,24]) box(x-6,y-4,x+6,y+4,{...wheel,rx:2});
+    svgAdd(svg,'path',{d:`M${xs(26)},${ys(6)} L${xs(32)},${ys(0)} L${xs(26)},${ys(-6)}`,fill:'none',stroke:'#7a9baa','stroke-width':1.8});
+  }else{
+    const side=v.id==='side';
+    box(side?-34:-23,4,side?34:23,13,{...shell,rx:4});
+    for(const x of (side?[-24,24]:[-20,20])) svgAdd(svg,'circle',{cx:xs(x),cy:ys(0),r:12*scale,...wheel});
+    const ground=(h,c)=>line(left,ys(-h),right,ys(-h),{stroke:c,'stroke-dasharray':'5 4','stroke-width':'1.1'});
+    ground(12,'#a5b6bd');
+    if(groundMeasured!==null) ground(groundMeasured,'#008474');
+    const groundLabel=groundMeasured===null?'估计地面（−12）':`实测地面（${fmt(-groundMeasured)}）`;
+    text(left+4,Math.min(bottom-2,ys(-(groundMeasured??12))+11),groundLabel,{class:'unit',style:groundMeasured===null?'':'fill:#007569'});
+  }
+  arrow(left,ys(0),right,ys(0),'#567789',1);
+  arrow(xs(0),bottom,xs(0),top,'#567789',1);
+  text(right,bottom+24,v.x,{class:'axis-legend','text-anchor':'end'});
+  const ox=xs(0),oy=ys(0);
+  svgAdd(svg,'circle',{cx:ox,cy:oy,r:4.6,fill:'#fff',stroke:'#314e5f','stroke-width':1.3});
+  line(ox-3,oy,ox+3,oy,{stroke:'#314e5f'});line(ox,oy-3,ox,oy+3,{stroke:'#314e5f'});
+  text(ox-7,oy+13,'base_link',{class:'origin-text','text-anchor':'end'});
+  const selected=current();
+  if(projects(selected,i,j)) {
+    const sx=xs(selected.p[i]),sy=ys(selected.p[j]);
+    svgAdd(svg,'path',{d:`M${ox},${oy} H${sx} V${sy}`,fill:'none',stroke:selected.color,'stroke-opacity':.48,'stroke-dasharray':'3 3'});
+  }
+  for (const s of [...sensors.filter(s=>s!==selected),selected].filter(s=>projects(s,i,j))) {
+    const x=xs(s.p[i]),y=ys(s.p[j]), chosen=s===selected;
+    const g=svgAdd(svg,'g',{class:'estimate',role:'button',tabindex:'0','data-sensor':s.key,'aria-label':`选择${s.name}，照片初值 ${s.p[i]}、${s.p[j]} 厘米`,'aria-pressed':String(chosen)});
+    svgAdd(g,'title',{},`${s.name} · 照片初值 ${s.p[i]}, ${s.p[j]} cm`);
+    svgAdd(g,'circle',{cx:x,cy:y,r:10,fill:'transparent'});
+    if(chosen) svgAdd(g,'circle',{cx:x,cy:y,r:9.2,fill:s.tint,stroke:s.color,'stroke-opacity':.22});
+    svgAdd(g,'circle',{cx:x,cy:y,r:5.2,fill:'#fff',stroke:s.color,'stroke-width':chosen?2.3:1.8});
+    svgAdd(g,'text',{x:x+s.offset[0],y:y+s.offset[1],class:'mark-text',fill:s.color,'text-anchor':s.offset[0]<0?'end':'start'},s.short);
+    g.addEventListener('click',()=>{setSensor(s.key);svg.querySelector(`[data-sensor="${s.key}"]`)?.focus();});
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSensor(s.key);}});
+  }
+  for(const {s,xyz,rpy} of observations){
+    const x=xs(xyz[i]),y=ys(xyz[j]);
+    if(projects(s,i,j)) {
+      const ax=xs(s.p[i]),ay=ys(s.p[j]);
+      if(Math.hypot(x-ax,y-ay)>9) arrow(ax,ay,x,y,s.color,1.2,{'stroke-dasharray':'4 3'});
+    }
+    if(rpy.every(n=>n!==null)){
+      const w=localForward(rpy);
+      const length=Math.min(16*scale,34);
+      arrow(x,y,x+w[i]*length,y-w[j]*length,s.color,2);
+    }
+    const marker=svgAdd(svg,'path',{d:`M${x},${y-5} L${x+5},${y} L${x},${y+5} L${x-5},${y} Z`,fill:s.color,stroke:'#fff','stroke-width':1,'pointer-events':'none'});
+    svgAdd(marker,'title',{},`${s.name} · 实测 ${fmt(xyz[i])}, ${fmt(xyz[j])} cm`);
+  }
+  if(focus) svg.querySelector(`[data-sensor="${focus}"]`)?.focus();
+}
+function update() {
+  const s=current(), d=state.sensors[s.key], data=measured(s);
+  const h=num(d.ground,0), b=axle();
+  byId('height-result').textContent=h===null?'输入 Hₛ 后，用 Hₛ − H₀ 计算 Z。':b===null?'还差实测轴高 H₀；暂不计算 Z。':`${fmt(h)} − ${fmt(b)} = ${fmt(h-b,2,true)} cm（Z）`;
+  for (const f of [...fields,'axle']) {
+    const value=f==='axle'?state.axle:d[f], angle=['r','p','a'].includes(f), input=byId(f);
+    const invalid=input.validity.badInput || (value!==''&&num(value,angle?-360:(f==='axle'||f==='ground'?0:-10000),angle?360:10000)===null);
+    input.setAttribute('aria-invalid',String(invalid));
+    input.title=invalid?(angle?'输入 −360 到 +360 度。':'数值超出记录范围或格式有误。') : '';
+  }
+  byId('xyz-preview').textContent=unitVector(mVals(data.xyz)); byId('rpy-preview').textContent=unitVector(radVals(data.rpy));
+  byId('delta-preview').textContent=heightGuess(s)===null?'—（无可靠初值）':vector(delta(s,data.xyz),2,true);
+  let count=0;
+  for(const sensor of sensors){
+    const m=measured(sensor); count+=[...m.xyz,...m.rpy].filter(n=>n!==null).length;
+    byId(`select-${sensor.key}`).setAttribute('aria-pressed',String(sensor===s));
+    byId(`row-${sensor.key}`).classList.toggle('active-row',sensor===s);
+  }
+  byId('count').textContent=`${count} / 18 项实测值`;
+  byId('print-report').textContent=report(true);
+  for(const v of views) draw(v);
+}
+function report(compact=false) {
+  const blank=arr=>`[${arr.map(n=>n===null?'_____':fmt(n,2,true)).join(', ')}]`;
+  const lines=['FW-MID 真机外参测量记录（非 ROS 配置，未标定）',
+    'base_link = 四轮中心，轴高；+X 车头，+Y 车左，+Z 车上。',
+    `轴心离地 H₀（cm）: ${axle()===null?'_____':fmt(axle())}`];
+  if(!compact) lines.push(`导出时间：${new Date().toLocaleString('zh-CN')}`, '地面量法 Z = Hₛ − H₀；未填项不使用初值补齐。');
+  for(const s of sensors){
+    const d=state.sensors[s.key], {xyz,rpy}=measured(s), h=num(d.ground,0);
+    lines.push('',`${s.name} (${s.key})`,
+      heightGuess(s)===null?'旧平移初值已撤回；现场确认 +X 朝车头，yaw 初值约 0°（以轴线平行、驱动轴一致为前提）。929 图约 33 cm、933 图约 46–48 cm 为局部尺读数。':`粗估 XYZ（cm）${vector(s.p,0,true)} / 离地约 ${heightGuess(s)} cm / RPY=[0, 0, 0]（占位）`,
+      `实测 XYZ（cm）${blank(xyz)}  RPY（°）${blank(rpy)}`);
+    if(d.mode==='ground') lines.push(`传感器离地 Hₛ（cm）: ${h===null?'_____':fmt(h)}`);
+    if(!compact) lines.push(`xyz（m）${unitVector(mVals(xyz))}`,`rpy（rad）${unitVector(radVals(rpy))}`,`相对初值 Δxyz（cm）${heightGuess(s)===null?'—（无可靠初值）':vector(delta(s,xyz),2,true)}`);
+    lines.push(`备注：${d.note.trim()||'________________'}`);
+  }
+  return lines.join('\n');
+}
+byId('copy').addEventListener('click',async()=>{
+  try {await navigator.clipboard.writeText(report()); save('已复制测量记录。');}
+  catch {
+    const area=document.createElement('textarea'); area.value=report();
+    area.style.cssText='position:fixed;left:0;top:0;opacity:0'; document.body.append(area); area.select();
+    let copied=false; try {copied=document.execCommand('copy');} catch {} finally {area.remove();}
+    save(copied?'已复制测量记录。':'剪贴板不可用，请下载 .txt 记录。'); byId('copy').focus();
+  }
+});
+byId('download').addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([report()+'\n'],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a'); link.href=url; link.download='FW-MID-外参实测记录.txt';
+  document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); save('已发起下载。');
+});
+byId('print').addEventListener('click',()=>window.print());
+byId('reset').addEventListener('click',()=>{if(window.confirm('清空这台浏览器中的实测值和备注？照片初值不会改变。')){state=fresh();renderForm();update();save('已清空实测。');}});
+renderForm(); update(); save();
+</script>
+</body>
+</html>

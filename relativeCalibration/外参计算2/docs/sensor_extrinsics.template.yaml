@@ -1,0 +1,14 @@
+# Poses of the two sensor frames in base_link. This template is NOT calibrated.
+# xyz: metres, +X forward, +Y left, +Z up. Do not use sensor height from the
+# ground as Z unless base_link actually lies on the ground.
+# rpy: roll about X, pitch about Y, yaw about Z, in radians.
+# Replace every null with a measured value (write 0.0 only when verified).
+laser_link:
+  xyz: [null, null, null]
+  rpy: [null, null, null]
+imu_link:
+  xyz: [null, null, null]
+  rpy: [null, null, null]
+camera_link:
+  xyz: [null, null, null]
+  rpy: [null, null, null]
