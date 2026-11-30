@@ -1,0 +1,131 @@
+status: DIAGNOSTIC_CANDIDATE_ALL_3_RUNS_NOT_DEPLOYED
+runs_used:
+- run01
+- run02
+- run03
+planes_used_in_rotation:
+  ground:
+  - run01
+  - run02
+  - run03
+  front:
+  - run01
+  - run02
+  - run03
+  side:
+  - run01
+rejected_planes:
+  run02.side: insufficient 2D span and tilted normal
+  run03.side: near-horizontal normal
+method: RANSAC planes; ground/front averaged over all 3 runs; only reliable side plane
+  used; SVD rotation; diagnostic assumed L/D/h
+assumptions:
+  base_origin_height_m: 0.12
+  old_photo_prior_xy:
+  - 0.03
+  - 0.0
+  front_x_m_mean: 2.28842543752349
+  side_y_m_mean: 2.3454218327865424
+  side: left
+convention: p_base = R_base_lidar @ p_lidar + t_base_lidar
+xyz_m:
+- 0.029999999999999805
+- -0.0
+- 0.8560118618452323
+rpy_rad:
+- 0.05276566712191478
+- 0.02657875114498027
+- -0.07839835593639269
+rpy_deg:
+- 3.0232500292779263
+- 1.5228502653358738
+- -4.491894915919704
+rotation_matrix:
+- - 0.9965763132638689
+  - 0.07960639329836816
+  - 0.022326531020754214
+- - -0.0782904091258198
+  - 0.995431139797464
+  - -0.05465764137276258
+- - -0.026575621917594383
+  - 0.05272255748299154
+  - 0.9982555125077672
+quaternion_xyzw:
+- 0.02687778338441114
+- 0.012240445517091244
+- -0.03952233370650959
+- 0.9987821290913625
+per_run_metrics:
+  run01:
+    ground:
+      normal_error_deg: 2.8336
+      p95_m: 0.21733
+      inlier_ratio: 0.8419
+      minor_rms_span_m: 0.9787
+      offset_lidar_m: 0.977285
+      used_in_rotation: true
+    front:
+      normal_error_deg: 2.0658
+      p95_m: 0.0283
+      inlier_ratio: 0.925
+      minor_rms_span_m: 0.0748
+      offset_lidar_m: 2.063651
+      used_in_rotation: true
+    side:
+      normal_error_deg: 3.0921
+      p95_m: 0.03294
+      inlier_ratio: 0.9773
+      minor_rms_span_m: 0.0636
+      offset_lidar_m: 2.345422
+      used_in_rotation: true
+  run02:
+    ground:
+      normal_error_deg: 2.8287
+      p95_m: 0.20168
+      inlier_ratio: 0.8477
+      minor_rms_span_m: 0.9864
+      offset_lidar_m: 0.975013
+      used_in_rotation: true
+    front:
+      normal_error_deg: 2.1746
+      p95_m: 0.03131
+      inlier_ratio: 0.9544
+      minor_rms_span_m: 0.1277
+      offset_lidar_m: 2.505574
+      used_in_rotation: true
+    side:
+      normal_error_deg: 12.3158
+      p95_m: 0.02303
+      inlier_ratio: 0.7136
+      minor_rms_span_m: 0.0232
+      offset_lidar_m: 1.428492
+      used_in_rotation: false
+      reject_reason: minor span 0.023 m < 0.05 m and normal tilts ~15 deg; vertical
+        board unreliable
+  run03:
+    ground:
+      normal_error_deg: 2.8353
+      p95_m: 0.21916
+      inlier_ratio: 0.8443
+      minor_rms_span_m: 0.9764
+      offset_lidar_m: 0.975737
+      used_in_rotation: true
+    front:
+      normal_error_deg: 3.5714
+      p95_m: 0.03868
+      inlier_ratio: 0.8649
+      minor_rms_span_m: 0.0919
+      offset_lidar_m: 2.206052
+      used_in_rotation: true
+    side:
+      normal_error_deg: 70.9018
+      p95_m: 0.8608
+      inlier_ratio: 0.823
+      minor_rms_span_m: 0.0342
+      offset_lidar_m: 0.827601
+      used_in_rotation: false
+      reject_reason: normal near-horizontal (z≈0.96); not a vertical side board
+quality_gates:
+  max_normal_error_deg: 2.0
+  max_plane_p95_m: 0.05
+  passes: false

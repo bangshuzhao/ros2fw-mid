@@ -1,0 +1,29 @@
+# DIAGNOSTIC candidate for run02 - not a calibration. Original run untouched.
+base_frame: base_link
+lidar_frame: laser_link
+base_reference: >-
+  Diagnostic only: project axle-height convention base_link (0.12 m, +X front/+Y left/+Z up).
+  Manufacturer origin dimensions and field L/D/h are missing.
+base_origin_height_m: 0.12
+front_x_m: 2.53557359
+side_y_m: 1.42849191
+planes:
+  ground:
+    cloud: run02_copy/front.npz
+    roi_min_m: [-7.9, -3.6, -1.21]
+    roi_max_m: [3.65, 5.8, -0.98]
+  front:
+    cloud: run02_copy/front.npz
+    roi_min_m: [2.3675431919097902, 0.7118385744094848, -0.7741388964653015]
+    roi_max_m: [2.545294790267944, 1.369870572090149, -0.27118626356124875]
+  side:
+    cloud: run02_copy/side.npz
+    roi_min_m: [0.27040222406387326, 1.2725940656661987, -0.45918971180915835]
+    roi_max_m: [0.9088045644760132, 1.53700044631958, -0.2877251815795898]
+fit:
+  distance_threshold_m: 0.025
+  min_inlier_points: 80
+  min_inlier_ratio: 0.55
+  min_minor_rms_span_m: 0.02
+  max_normal_error_deg: 2.0
+  max_plane_p95_m: 0.05

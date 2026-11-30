@@ -61,3 +61,12 @@ def test_strict_template_stays_unconfigured():
 def test_invalid_structure(tmp_path, data):
     with pytest.raises(ValueError):
         mounting._load_extrinsics(write_config(tmp_path, data))
+
+
+def test_run01_preview_requires_opt_in_and_only_loads_lidar():
+    path = ROOT / 'src/fw_mid_bringup/config/sensor_extrinsics.lidar_run01_preview.yaml'
+    with pytest.raises(ValueError, match='NOT calibrated'):
+        mounting._load_extrinsics(path)
+    status, result = mounting._load_extrinsics(path, True)
+    assert status == 'lidar_run01_preview'
+    assert [pose[0] for pose in result] == ['laser_link']

@@ -1,4 +1,4 @@
-"""Publish mounting transforms, explicitly gating unverified photo estimates."""
+"""Publish mounting transforms, explicitly gating unverified preview poses."""
 import math
 from pathlib import Path
 
@@ -29,7 +29,6 @@ def _load_extrinsics(path, allow_approximate=False):
     allowed = set(SENSOR_FRAMES) | {'calibration'}
     if (
         not isinstance(config, dict)
-        or not {'laser_link', 'imu_link'} <= config.keys()
         or not config.keys() <= allowed
     ):
         raise ValueError('Expected laser_link, imu_link, optional camera_link and calibration.')
@@ -37,8 +36,15 @@ def _load_extrinsics(path, allow_approximate=False):
     if not isinstance(metadata, dict):
         raise ValueError('calibration must be a mapping.')
     status = metadata.get('status', 'measured')
-    if status not in ('measured', 'photo_initial'):
+    if status not in ('measured', 'photo_initial', 'lidar_run01_preview'):
         raise ValueError(f'Unknown calibration.status: {status}')
+    if status == 'lidar_run01_preview':
+        if set(config) != {'laser_link', 'calibration'}:
+            raise ValueError('run01 preview must contain only laser_link and calibration.')
+        if not allow_approximate:
+            raise ValueError('run01 is NOT calibrated; set allow_approximate:=true for stationary RViz only.')
+    elif not {'laser_link', 'imu_link'} <= config.keys():
+        raise ValueError('Expected both laser_link and imu_link for this profile.')
     if status == 'photo_initial' and not allow_approximate:
         raise ValueError(
             'Photo estimates are NOT calibrated. For stationary RViz inspection only, '
@@ -65,13 +71,18 @@ def _publish_extrinsics(context):
             'WARNING: PHOTO INITIAL ESTIMATES ONLY. All X/Y/yaw and heights require '
             'physical verification. Stationary visualization only; NOT navigation calibration.'
         )))
+    parent = 'base_link'
+    if status == 'lidar_run01_preview':
+        parent = 'base_axle_center'
+        actions.append(LogInfo(msg='WARNING: run01 did not pass calibration checks. '
+                                   'Axle-height frame, stationary RViz preview only.'))
     for frame, (x, y, z), (roll, pitch, yaw) in poses:
         actions.append(Node(
             package='tf2_ros', executable='static_transform_publisher', name=f'base_to_{frame}',
             arguments=[
                 '--x', x, '--y', y, '--z', z,
                 '--roll', roll, '--pitch', pitch, '--yaw', yaw,
-                '--frame-id', 'base_link', '--child-frame-id', frame,
+                '--frame-id', parent, '--child-frame-id', frame,
             ],
             output='screen',
         ))
@@ -84,6 +95,6 @@ def generate_launch_description():
         DeclareLaunchArgument('extrinsics_file', default_value=str(default_file),
                               description='YAML mounting poses in base_link, metres/radians.'),
         DeclareLaunchArgument('allow_approximate', default_value='false', choices=['true', 'false'],
-                              description='Opt in to unverified photo estimates, stationary use only.'),
+                              description='Opt in to unverified preview poses, stationary use only.'),
         OpaqueFunction(function=_publish_extrinsics),
     ])
