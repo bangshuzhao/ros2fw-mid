@@ -1,0 +1,13 @@
+# ROS 2 / colcon output (including nested workspaces).
+build/
+install/
+log/
+
+# Local editor files and Python bytecode.
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+
+# Original driver archive; the extracted sources are tracked.
+/src/ros2_imu/src/yesense_ros2.zip
